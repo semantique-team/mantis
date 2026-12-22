@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png">
+  <img src="docs/assets/logo.png" alt="MANTIS icon" width="96" height="96">
+</picture>
+
 # MANTIS
 
 > Open-source agent skills for scoping, training, calibrating, evaluating, quantizing, and releasing **small local AI models** with a reproducible, gate-first workflow.

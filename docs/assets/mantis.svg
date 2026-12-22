@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MANTIS icon">
+  <defs>
+    <!-- Two crisp negative-space abdomen bands matching Semantique's Moth mark -->
+    <mask id="mantis-cutouts">
+      <rect x="-256" y="-256" width="512" height="512" fill="#ffffff"/>
+      <rect x="-122" y="-56" width="14" height="112" fill="#000000"/>
+      <rect x="-82" y="-56" width="14" height="112" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <g transform="translate(254 258) rotate(-45) scale(1.06)" fill="#000000" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Slender swept antennae -->
+    <polyline points="122,-18 164,-34 198,-18" fill="none" stroke-width="10"/>
+    <polyline points="122,18 164,34 198,18" fill="none" stroke-width="10"/>
+
+    <!-- Signature raptorial forelegs: tapered femur joining cleanly into folded tibia/claw -->
+    <path d="M 59,-8 L 78,-17 L 105,-90 C 107,-96 102,-103 95,-103 C 89,-103 85,-98 87,-92 Z" stroke="none"/>
+    <polyline points="96,-94 168,-72 158,-48" fill="none" stroke-width="15"/>
+    <path d="M 59,8 L 78,17 L 105,90 C 107,96 102,103 95,103 C 89,103 85,98 87,92 Z" stroke="none"/>
+    <polyline points="96,94 168,72 158,48" fill="none" stroke-width="15"/>
+
+    <!-- Middle walking legs -->
+    <polyline points="8,-10 14,-82 -24,-128" fill="none" stroke-width="14"/>
+    <polyline points="8,10 14,82 -24,128" fill="none" stroke-width="14"/>
+
+    <!-- Hind walking legs -->
+    <polyline points="-30,-14 -88,-84 -154,-114" fill="none" stroke-width="14"/>
+    <polyline points="-30,14 -88,84 -154,114" fill="none" stroke-width="14"/>
+
+    <!-- Elongated tapered mantis abdomen with negative-space bands -->
+    <g mask="url(#mantis-cutouts)">
+      <path d="M -182,0 C -152,-38 -82,-42 -24,-13 L -24,13 C -82,42 -152,38 -182,0 Z" stroke="none"/>
+    </g>
+
+    <!-- Long slender prothorax with clean flat collar edge -->
+    <path d="M -26,-11 L 40,-10 C 56,-10 68,-17 82,-14 L 82,14 C 68,17 56,10 40,10 L -26,11 Z" stroke="none"/>
+
+    <!-- Crisp triangular praying-mantis head with parallel stencil gap behind it -->
+    <path d="M 89,-12 L 100,-42 C 103,-48 110,-48 115,-42 L 138,-6 C 141,-2 141,2 138,6 L 115,42 C 110,48 103,48 100,42 L 89,12 Z" stroke="none"/>
+  </g>
+</svg>
