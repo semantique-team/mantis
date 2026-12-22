@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use <MODEL_NAME>, please cite this software record and the preprint."
+type: software
+title: "<MODEL_NAME>: <short specific description>"
+abstract: >-
+  <Concise 3-5 sentence summary matching MODEL_CARD.md and verified artifacts:
+  architecture, package size, runtime, key numbers with split roles, and main limit.>
+authors:
+  - family-names: "<Family>"
+    given-names: "<Given>"
+version: "<vX.Y.Z>"
+date-released: "<YYYY-MM-DD>"
+license: Apache-2.0
+url: "https://github.com/<org>/<repo>"
+repository-code: "https://github.com/<org>/<repo>"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/<org>/<model-repo>"
+    description: "Model weights (remove if not published on Hugging Face)"
+  - type: url
+    value: "https://github.com/<org>/<repo>/blob/main/paper/main.pdf"
+    description: "Preprint (replace or supplement with arXiv URL once assigned)"
+keywords:
+  - local-ai
+  - <task>
