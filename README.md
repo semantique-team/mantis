@@ -8,6 +8,7 @@ Compatible with **OpenCode**, **Claude Code**, **Antigravity**, and **Codex** vi
 - **License:** [Apache-2.0](LICENSE)
 - **End-to-end guide:** [docs/lifecycle-playbook.md](docs/lifecycle-playbook.md)
 - **Evidence map:** [docs/case-studies.md](docs/case-studies.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
