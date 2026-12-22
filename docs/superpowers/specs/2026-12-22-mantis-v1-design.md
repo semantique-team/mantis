@@ -1,7 +1,7 @@
 # MANTIS v1 Design Specification
 
 - **Date:** 2026-12-22
-- **Status:** Draft for user review (pre-implementation)
+- **Status:** Implemented (`v0.1.0`)
 - **Organization:** Semantique (`semantique-team`)
 - **License:** Apache-2.0
 - **Repository language:** English (replacing the initial Italian `README.md` brief)
@@ -22,7 +22,7 @@ It is compatible with OpenCode, Claude Code, Antigravity, and Codex via the stan
 - No installable Python package (`pyproject.toml` / PyPI) or external deps (`numpy`, `scipy`, `torch`).
 - No per-client plugin marketplace manifests (`.claude-plugin/`, Antigravity plugin wrapper, etc.) — deferred to v2 if needed.
 - No 11th meta-orchestrator skill; the end-to-end guide lives in `docs/lifecycle-playbook.md` plus `Handoff` sections in every `SKILL.md`.
-- No git remote creation or push until explicit user confirmation at the end of implementation. Local `git init` happens at implementation start.
+- No git remote creation or push without explicit user approval. *(Implemented and published at `semantique-team/mantis` as `v0.1.0` after approval.)*
 
 ## 2. Repository Layout
 
