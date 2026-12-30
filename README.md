@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png">
-  <img src="docs/assets/logo.png" alt="MANTIS icon" width="96" height="96">
-</picture>
+<img src="docs/assets/mantis-social-card.png" alt="MANTIS — Agent skills for scoping, training, and evaluating small local AI models" width="100%">
 
 # MANTIS
 
