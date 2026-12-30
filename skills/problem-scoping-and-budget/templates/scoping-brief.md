@@ -31,13 +31,13 @@
 | Total required runtime package | `<bytes / MB>` | Include weights + aux models + LM + vocab + config + `NOTICE` |
 | Inference peak RAM / VRAM | `<MB / GB>` | On target device |
 | Latency / RTFx target | `<ms or Nx>` | State cold vs warm, threads, and COOP/COEP status |
-| Training host & budget | `local | colab` | Max wall time / GPU tier (e.g. T4/L4/A100 or M5 Pro 16 GB) |
+| Training host & budget | `local | colab` | Max wall time / GPU tier (e.g. T4/L4/A100, M5 Pro 16 GB, Windows RTX / WSL2) |
 
 ## 5. Runtime and Kernel Compatibility Verdict
 
 - **Candidate backbone / layers:** <architecture and custom ops>
-- **Local fused kernels verified?** yes / no (evidence: <10–20 step probe or docs>)
-- **Target serving runtime(s):** <ONNX/WASM, MLX, CoreML, CPU, FastAPI>
+- **Local fused kernels verified?** yes / no (evidence: <10–20 step probe or docs>; note native Win32 vs WSL2 if on Windows)
+- **Target serving runtime(s):** <ONNX/WASM, DirectML, CUDA, MLX, CoreML, CPU, FastAPI>
 - **Chosen training skill:** `local-training-apple-silicon` | `colab-agent-training`
 
 ## 6. Packaging Contract (Required Files)

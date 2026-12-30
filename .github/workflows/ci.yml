@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  test-linux:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -31,3 +31,22 @@ jobs:
 
       - name: Run schema and micro-script tests
         run: python3 -m unittest discover -s tests -v
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Smoke-test PowerShell installer (dry-run)
+        shell: pwsh
+        run: .\install.ps1 -Target all -Scope project -DryRun
+
+      - name: Run schema and micro-script tests
+        shell: pwsh
+        run: python -m unittest discover -s tests -v

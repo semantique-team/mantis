@@ -38,3 +38,9 @@ When using `--spans-field`, check the `one` bucket on multiword terms: terms app
 ## 4. Built-in Normalizer Note
 
 `scripts/leakage_audit.py` uses a deterministic lowercase, punctuation-stripping, whitespace-collapsing normalizer. If your project has domain-specific rules (number spelling, apostrophes, accents, code-switch hints), run your canonical normalizer first and pass that field via `--text-field`.
+
+## 5. Windows Data-Pipeline Hygiene
+
+- **Encoding & line endings:** read/write manifests and JSONL strictly as UTF-8 with LF line endings so SHA-256 hashes in `data/sources.lock.json` match across Windows, macOS, and Linux.
+- **Short paths:** keep raw datasets, shards, and caches under a short root (e.g. `C:\ml\data`) to avoid Windows `MAX_PATH` issues.
+- **CLI invocation:** run `py -3 scripts/leakage_audit.py` (or `python`) if `python3` is unavailable in PowerShell.

@@ -6,12 +6,14 @@ import hashlib
 import importlib.util
 import json
 import math
+import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = {
@@ -146,6 +148,37 @@ class AtomicIOTest(unittest.TestCase):
             tampered = run_py("atomic_io", "verify-manifest", str(manifest_path))
             self.assertEqual(tampered.returncode, 2)
             self.assertFalse(json.loads(tampered.stdout)["passed"])
+
+    def test_windows_replace_retries_transient_permission_error(self) -> None:
+        spec = importlib.util.spec_from_file_location("atomic_io", SCRIPTS["atomic_io"])
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            src = t / "tmp.bin"
+            dst = t / "final.bin"
+            src.write_bytes(b"ok")
+            calls = {"n": 0}
+            real_replace = mod.os.replace
+
+            def flaky_replace(a: str, b: str) -> None:
+                calls["n"] += 1
+                if calls["n"] < 3:
+                    raise PermissionError("simulated Windows sharing violation")
+                real_replace(a, b)
+
+            with (
+                mock.patch.object(mod.os, "name", "nt"),
+                mock.patch.object(mod.os, "replace", side_effect=flaky_replace),
+                mock.patch.object(mod.time, "sleep") as sleep_mock,
+            ):
+                mod._replace_with_retry(src, dst)
+
+            self.assertEqual(calls["n"], 3)
+            self.assertEqual(sleep_mock.call_count, 2)
+            self.assertEqual(dst.read_bytes(), b"ok")
 
 
 class SnapshotManifestTest(unittest.TestCase):
@@ -469,6 +502,27 @@ class InstallerTest(unittest.TestCase):
             )
             self.assertEqual(force_res.returncode, 0, force_res.stderr)
             self.assertTrue((dest / "pre-register-gates").is_symlink())
+
+    def test_powershell_installer_present_and_optional_dry_run(self) -> None:
+        ps_installer = ROOT / "install.ps1"
+        self.assertTrue(ps_installer.is_file(), "missing install.ps1")
+        text = ps_installer.read_text(encoding="utf-8")
+        for flag in ("-Target", "-Scope", "-Mode", "-Skill", "-Dest", "-Force", "-DryRun"):
+            self.assertIn(flag, text)
+        pwsh = shutil.which("pwsh")
+        if pwsh is None:
+            return
+        dry = subprocess.run(
+            [pwsh, "-NoProfile", "-File", str(ps_installer), "-Target", "all", "-Scope", "project", "-DryRun"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        copy_lines = [ln for ln in dry.stdout.splitlines() if ln.startswith("[dry-run] Copy-Item") and "pre-register-gates" in ln]
+        self.assertEqual(len(copy_lines), 3)
 
 
 if __name__ == "__main__":

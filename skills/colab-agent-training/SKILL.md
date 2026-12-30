@@ -20,7 +20,7 @@ Drive Google Colab GPUs cleanly from a coding agent without stale uploads, leake
      --root . --out runs/<id>/snapshot-manifest.json \
      --pack runs/<id>/code-snapshot.tar.gz
    ```
-   Confirm exit `0` (exit `2` means secret-like files matched). Record the archive SHA-256 and `git` dirty state in `runs/<id>/`.
+   (On Windows PowerShell, use `python` or `py -3` and backtick `` ` `` line continuation; keep shell scripts sent to Linux Colab runtimes on **LF** line endings.) Confirm exit `0` (exit `2` means secret-like files matched). Record the archive SHA-256 and `git` dirty state in `runs/<id>/`.
 3. Select the Colab interface:
    - **One-shot reproducible job:** `google-colab-cli` (`colab run --gpu <TIER> ...` — auto-tears down on finish unless `--keep` is set).
    - **Interactive notebook/kernel debugging:** `googlecolab/colab-mcp` (or `colab exec -s <session>` / `colab ssh -s <session>`).

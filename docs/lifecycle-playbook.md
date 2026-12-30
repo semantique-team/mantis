@@ -78,7 +78,7 @@ Copy into your new repository's `STATUS.md` or kickoff issue:
 - [ ] Stage 1 (`dataset-hygiene-and-leakage`): `data/sources.lock.json` written, licenses verified, `leakage_audit.json` passed (exit 0)
 - [ ] Stage 2 (`pre-register-gates`): `protocol.md` committed BEFORE Run 0 (hashes, MDE check, seed policy, veto & stop rule)
 - [ ] Stage 3 (`local-training-apple-silicon` or `colab-agent-training`):
-  - [ ] local: 200-step probe logged, checkpointing enabled, `caffeinate -i`, collapse canary active
+  - [ ] local: 200-step probe logged, checkpointing enabled, keep-awake active (`caffeinate -i` on macOS; AC sleep disabled / `SetThreadExecutionState` on Windows), collapse canary active
   - [ ] colab: `snapshot_manifest.py` clean (exit 0), 20-step smoke ok, pull + SHA-256 verified before teardown
 - [ ] Stage 4 (`calibration-and-evaluation`): decode/LM/temp check done; `T` fitted on val only; test/OOD & subgroup report + `bootstrap_ci.py`
 - [ ] Stage 5 (`quantization-and-runtime-parity`): `compare_quant_gate.py` passed against fresh real-shape `fp32`/`fp16` ref; target runtime parity measured
@@ -118,7 +118,7 @@ When a check fails, jump to the exact stage instead of improvising:
 
 | Failure / signal | Action | Return to |
 | --- | --- | --- |
-| Local backbone has CUDA/Triton-only kernels or fails memory probe | Switch `training_host` to `colab` | Stage 3b (`colab-agent-training`) |
+| Local backbone has CUDA/Triton-only kernels (or missing Win32 wheels without WSL2) or fails memory probe | Switch `training_host` to `colab` (or WSL2 on capable NVIDIA hosts) | Stage 3b (`colab-agent-training`) |
 | `leakage_audit.py` exits `2` (exact or high n-gram overlap) | Quarantine leaking source, rebuild derived corpus/LM/tokenizer, withdraw contaminated metrics | Stage 1 → Stage 2 |
 | Gate slice has `N * threshold < 3` discrete items | Downgrade slice to `report-only` (or record larger split) before running | Stage 2 |
 | `snapshot_manifest.py` exits `2` (secret match) | Exclude or remove secret file; never bypass blindly | Stage 3b |

@@ -106,7 +106,15 @@ def compile_in_clean_dir(stage_map: dict[str, Path], main_name: str) -> tuple[bo
             cmd = [tectonic, "-X", "compile", main_name]
         else:
             cmd = [pdflatex, "-interaction=nonstopmode", "-halt-on-error", main_name]
-        res = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True, check=False)
+        res = subprocess.run(
+            cmd,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
         if res.returncode != 0:
             tail = (res.stdout + "\n" + res.stderr).strip()[-1000:]
             return False, f"compile failed ({' '.join(cmd)}): {tail}"
@@ -158,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
             return
         stage_map[arcname] = full.resolve()
 
-    add_staged(main_path, args.main)
+    add_staged(main_path, args.main.replace("\\", "/"))
     main_text = strip_comments(main_path.read_text(encoding="utf-8", errors="replace"))
 
     # Parse references from main.tex and any included .tex files.
@@ -257,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(payload, encoding="utf-8")
+        args.out.write_text(payload, encoding="utf-8", newline="\n")
     else:
         sys.stdout.write(payload)
 

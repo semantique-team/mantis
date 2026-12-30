@@ -8,7 +8,7 @@ Enforce the gate-first rule: no quantized or exported figure counts until it pas
 ## When to use
 
 - Stage 5 after a checkpoint passes Stage 4 evaluation.
-- Whenever changing precision (`fp16`, `bf16`, `int8`, `4-bit`), serving stack (MPS, MLX, ONNX Runtime, WASM), or bundle packaging.
+- Whenever changing precision (`fp16`, `bf16`, `int8`, `4-bit`), serving stack (MPS, MLX, CUDA, DirectML, ONNX Runtime, WASM), or bundle packaging.
 - When diagnosing latency or memory regressions on the target device.
 
 ## Workflow
@@ -26,7 +26,7 @@ Enforce the gate-first rule: no quantized or exported figure counts until it pas
    (Use `--score-field wer --direction lower` for rate/loss metrics.)
 4. Inspect every section of `quant_gate.json`: numeric errors (NaN/Inf/all-zero), metric delta, ECE delta, argmax flip count/IDs, and total required bundle bytes with SHA-256 per file.
 5. For browser/WASM/edge targets, run **end-to-end runtime parity** on the full pipeline (resampling, VAD, feature extraction, decoder) — see [references/parity-and-browser-gotchas.md](references/parity-and-browser-gotchas.md). Measure cold load, warm latency, and 1-thread vs multi-thread throughput.
-6. **Profile before tuning** when latency misses `scoping-brief.md` targets: eliminate duplicate passes, wrap inference in `torch.inference_mode` (or equivalent), apply length bucketing, and verify whether backend kernels are the actual floor.
+6. **Profile before tuning** when latency misses `scoping-brief.md` targets: eliminate duplicate passes, wrap inference in `torch.inference_mode` (or equivalent), apply length bucketing, and verify whether backend kernels (or Windows ONNX execution-provider fallback, `torch.compile`, or laptop power mode) are the actual floor.
 
 ## Stop rules
 

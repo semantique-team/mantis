@@ -58,7 +58,14 @@ Use MCP for interactive prototyping and smoke tests, then promote full training 
 - **Verify exact archive name:** when attaching a dataset/snapshot on Colab or Kaggle, assert the exact filename and SHA-256 in cell 1 instead of grabbing the first file in `/kaggle/input`.
 - **Atomic writes & CUDA safety:** avoid frequent `.item()` / device-side scalar conversions inside CUDA loops; write checkpoints atomically (temp + `fsync` + `os.replace`) including optimizer/scheduler/RNG state.
 
-## 4. Manual Colab / Kaggle Fallback
+## 4. Windows Client Gotchas
+
+- **Python & shell syntax:** invoke `py -3` or `python` when `python3` is not installed (or opens the Microsoft Store stub); PowerShell uses backtick `` ` `` instead of `\` for line continuation and `$env:VAR="value"` for environment variables.
+- **Line endings (CRLF vs LF):** Colab VMs run Linux. Ensure any `.sh` scripts or shell entrypoints packed from Windows use LF line endings (`.gitattributes`: `*.sh text eol=lf`), otherwise `bash` fails with `\r: command not found`.
+- **Tar paths & permissions:** `scripts/snapshot_manifest.py` normalizes archive paths to POSIX `/` and zeros timestamps/UID/GID so archives packed on Windows extract cleanly on Colab/Kaggle. Note that Windows file attributes do not preserve POSIX executable bits (`chmod +x` on Linux, or invoke via `sh script.sh` / `python script.py`).
+- **MCP config location:** check your MCP client's Windows config path (commonly under `%APPDATA%` or `%USERPROFILE%`) and prefer running `uv` / `uvx` from a clean terminal or WSL2 if Windows symlink/cache permissions interfere.
+
+## 5. Manual Colab / Kaggle Fallback
 
 If CLI/MCP auth is unavailable or you run on free-tier Kaggle:
 

@@ -36,6 +36,6 @@ Run a tiny fixed probe every eval interval (takes seconds):
 ## 4. Platform Gotchas
 
 - **macOS:** use AC power and `caffeinate -i <cmd>` for overnight runs; keep display/lid policy sane so the host does not sleep.
-- **Windows / cross-platform:** avoid Unix-only imports like `resource` in training entrypoints unless guarded by platform checks (`moth-20/AGENTS.md`).
+- **Windows / cross-platform:** see [windows-training-profile.md](windows-training-profile.md) for CUDA/WSL2/DirectML setup, `DataLoader` `spawn` tuning, sleep prevention, WDDM headroom, and Defender I/O gotchas. Avoid Unix-only imports like `resource` in training entrypoints unless guarded by platform checks (`moth-20/AGENTS.md`).
 - **Random init vs pretrained:** under strict laptop compute budgets, verify scratch training early — `moth-50` observed random initialization still at ~99% dev WER after 4,000 steps.
 - **Do not commit binaries:** add checkpoints, shards, and raw media to `.gitignore`; commit only configs, logs, hashes, and metrics.

@@ -14,6 +14,7 @@ Grounded in `factory/skills/paper-writing/SKILL.md`, `moth-50/paper/ARXIV.md`, `
 - **Include `main.bbl`:** generate it locally before packing so citations resolve without running BibTeX on arXiv.
 - **Clean-directory rebuild:** always unpack and recompile in a fresh temp dir (`--compile-check`) so stray repo files do not hide missing references.
 - **Engine mismatch (`tectonic`/XeTeX vs `pdflatex`):** arXiv builds with **`pdflatex`**. Keep `.tex`/`.bib` ASCII-only (`--strict-ascii`) and use standard packages; always inspect arXiv's compile log and rendered PDF preview before announcing.
+- **Windows builds (MiKTeX / TeX Live):** keep `.tex`/`.bib` files UTF-8/ASCII with LF line endings before packing the tarball, and run `py -3 scripts/check_arxiv_bundle.py` if `python3` is not installed.
 - **Form abstract cap:** arXiv's web form enforces **1,920 characters** plain text (shorter than many PDF abstracts — e.g. MOTH-50 trimmed a 2,223-char PDF abstract to a 1,548-char plain-text form abstract).
 - **Check `\date{...}`:** update before submission if the month changed.
 

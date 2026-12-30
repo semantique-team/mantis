@@ -27,3 +27,11 @@
 - Initial M3 warm latency: `~13,000 ms` (double encode dominated profile).
 - Fixes: single-pass fused encode (context + candidates), `torch.inference_mode`, length bucketing (`64/128/256/512/1024`), and plain `fp16` load (avoiding `device_map="mps"` SIGTRAP in malloc).
 - Result: `372 ms` (14 tok) / `373 ms` (53 tok) warm (~8× speedup), `1,681 ms` cold compile. Long inputs (`210` tok → `1,446 ms`, `418` tok → `2,866 ms`) hit the linear-attention reference-kernel floor, pointing to MLX rather than further PyTorch tuning.
+
+## 4. Windows Serving, Quantization, and Parity Gotchas
+
+- **Verify the active ONNX Runtime Execution Provider (EP):** log `session.get_providers()` at startup. A missing CUDA/cuDNN DLL or DirectML package can silently fall back to `CPUExecutionProvider`, invalidating GPU latency numbers.
+- **DirectML vs CUDA parity:** `DmlExecutionProvider` (AMD/Intel/NVIDIA on Windows) has different operator fusion and `fp16`/`int8` kernel behavior than `CUDAExecutionProvider`. Always run `compare_quant_gate.py` against the exact EP you ship.
+- **`int8` dynamic quantization on CPU/DirectML:** check whether `MatMulInteger`/`DynamicQuantizeLinear` ops execute efficiently on the target Windows EP or trigger costly graph-partition CPU↔GPU copies.
+- **`torch.compile` on native Windows:** Triton-backed compilation is commonly unavailable on native Win32 Python; benchmark eager `torch.inference_mode()` on native Windows or test compilation inside WSL2 (Ubuntu).
+- **Power mode & cold-start variance:** record AC power status, Windows power mode (*Best performance*), and warm vs cold timings separately; Defender real-time scanning on first model load can skew cold-start benchmarks.

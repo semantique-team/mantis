@@ -7,7 +7,7 @@
 
 > Open-source agent skills for scoping, training, calibrating, evaluating, quantizing, and releasing **small local AI models** with a reproducible, gate-first workflow.
 
-Compatible with **OpenCode**, **Claude Code**, **Antigravity**, and **Codex** via the Agent Skills standard (`skills/<skill-id>/SKILL.md`). Zero third-party runtime dependencies: every helper script uses Python 3.10+ stdlib only, and `install.sh` uses POSIX `sh`.
+Compatible with **OpenCode**, **Claude Code**, **Antigravity**, and **Codex** via the Agent Skills standard (`skills/<skill-id>/SKILL.md`). Zero third-party runtime dependencies: every helper script uses Python 3.10+ stdlib only, with both POSIX `install.sh` (macOS/Linux/WSL/Git Bash) and PowerShell `install.ps1` (native Windows).
 
 - **Organization:** [Semantique](https://github.com/semantique-team)
 - **License:** [Apache-2.0](LICENSE)
@@ -26,7 +26,7 @@ When coding agents help build small local models, the same silent failures keep 
 - **Underpowered gates and single-seed traps** mistaken for real gains or regressions.
 - **Uncalibrated confidence** (missing temperature scaling, ECE, and *act vs escalate* thresholds).
 - **Unverified quantization and runtime parity** (reporting `fp32` Python numbers when the product runs `int8` on ONNX/WASM or MLX).
-- **CUDA-only kernels and OOM crashes** on memory-constrained local hardware (e.g. 16 GB Apple Silicon).
+- **CUDA-only kernels and OOM crashes** on memory-constrained local hardware (e.g. 16 GB Apple Silicon or WDDM-shared Windows GPUs).
 - **Forgotten negative results** and model cards written like marketing copy instead of honest limits.
 
 MANTIS turns verified lessons from Semantique's **ANT** (`ant-4b`, `ant-08b`) and **Moth** (`moth-20`, formerly `moth-stt`; `moth-50`) projects into focused skills with blocking gates, templates, and standalone Python stdlib checkers.
@@ -61,7 +61,7 @@ Stages **0–6** are the **core engineering workflow** and stand alone for inter
 | 0 | `problem-scoping-and-budget` | Core | — | Lock task, single normalizer, byte/latency ceilings, packaging contract, and kernel/runtime viability before coding. |
 | 1 | `dataset-hygiene-and-leakage` | Core | `scripts/leakage_audit.py` | Define split roles, enforce licenses, and audit exact, n-gram, and span overlap across train, eval, and auxiliary corpora. |
 | 2 | `pre-register-gates` | Core | `scripts/bootstrap_ci.py` | Freeze hashes, sample-size/MDE checks, seed-mean statistics, paired bootstrap CIs, veto gates, and stop rules before Run 0. |
-| 3a | `local-training-apple-silicon` | Core | `scripts/atomic_io.py` | Run memory-probed, checkpointed, resumable atomic training on Apple Silicon / constrained local hosts with collapse canaries. |
+| 3a | `local-training-apple-silicon` | Core | `scripts/atomic_io.py` | Run memory-probed, checkpointed, resumable atomic training on Apple Silicon, Windows (CUDA/DirectML/WSL2), or constrained local hosts with collapse canaries. |
 | 3b | `colab-agent-training` | Core | `scripts/snapshot_manifest.py` | Drive Google Colab GPUs from a coding agent (`google-colab-cli` or `colab-mcp`) with secret-safe snapshots and verified teardown. |
 | 4 | `calibration-and-evaluation` | Core | `scripts/ece_calibration.py` | Check cheap decode/LM ablations first; fit temperature scaling on val; report ECE/NLL/Brier, risk/coverage, subgroups, and OOD. |
 | 5 | `quantization-and-runtime-parity` | Core | `scripts/compare_quant_gate.py` | Gate `int8`/`4-bit`/export builds against fresh real-shape `fp32`/`fp16` references, check NaN/zero/flips, parity, and byte ceilings. |
@@ -97,7 +97,7 @@ cd /path/to/your-ml-project
 /path/to/mantis/install.sh --dest ./custom/skills --mode copy
 ```
 
-Default paths:
+Default paths (macOS/Linux; on Windows use `%USERPROFILE%` and backslashes):
 
 | Client | Project scope | Global scope |
 | --- | --- | --- |
@@ -107,6 +107,23 @@ Default paths:
 | Codex | `.agents/skills` | `~/.agents/skills` |
 
 Existing target directories are skipped unless `--force` is passed.
+
+### Windows (PowerShell)
+
+Use `install.ps1` on native Windows (PowerShell 5.1+ or 7+; defaults to `-Mode copy` because symlinks require Developer Mode or an elevated shell):
+
+```powershell
+# Preview first (no files touched)
+C:\path\to\mantis\install.ps1 -Target opencode -DryRun
+
+# Install all 10 skills into your project
+C:\path\to\mantis\install.ps1 -Target all
+
+# Global install, symlink mode, or single skill
+C:\path\to\mantis\install.ps1 -Target claude -Scope global -Skill pre-register-gates -Force
+```
+
+Or run `install.sh` directly inside Git Bash or WSL2.
 
 ---
 

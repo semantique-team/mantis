@@ -1,0 +1,8 @@
+# Keep scripts and text artifacts LF-normalized across Windows, macOS, and Linux.
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf

@@ -19,12 +19,12 @@ Define the hard deployment contract and verify hardware viability before writing
 4. Set numeric ceilings before picking an architecture:
    - Total **required runtime asset bytes** (model weights, LM/index, VAD, vocab, config, `NOTICE`). Exclude external browser/Python runtimes only if stated explicitly.
    - Peak training RAM/VRAM and inference residency.
-   - Target latency or real-time factor (RTFx) on the real target device (CPU, WASM 1-thread vs 4-thread, MLX, CoreML).
+   - Target latency or real-time factor (RTFx) on the real target device (CPU, WASM 1-thread vs 4-thread, MLX, CoreML, CUDA, DirectML).
 5. Lock the **packaging contract** (exact file list and SHA-256 verification rule loaded by the runtime).
 6. Run the **kernel and runtime compatibility check** using [references/runtime-and-kernel-checks.md](references/runtime-and-kernel-checks.md):
-   - Confirm whether every layer/op in the candidate backbone has fused kernels on the local device.
-   - If the architecture relies on CUDA/Triton-only kernels (e.g. `flash-linear-attention`, `causal-conv1d`), route training to `colab-agent-training` immediately rather than wasting time on slow local fallbacks.
-7. Choose primary, guardrail, and diagnostic metrics plus the target compute host (`local-training-apple-silicon` vs `colab-agent-training`).
+   - Confirm whether every layer/op in the candidate backbone has fused kernels on the local device (macOS MPS/MLX, Windows CUDA/DirectML, or WSL2).
+   - If the architecture relies on CUDA/Triton-only kernels (e.g. `flash-linear-attention`, `causal-conv1d`) unavailable on the host — or native Win32 Python lacks working wheels and WSL2 is not used — route training to `colab-agent-training` immediately rather than wasting time on slow local fallbacks.
+7. Choose primary, guardrail, and diagnostic metrics plus the target compute host (`local-training-apple-silicon` for Apple Silicon or Windows/local hosts, vs `colab-agent-training`).
 
 ## Stop rules
 

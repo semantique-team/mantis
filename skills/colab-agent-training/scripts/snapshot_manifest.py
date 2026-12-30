@@ -100,6 +100,8 @@ def git_state(root: Path) -> dict[str, Any]:
             cwd=root,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
         if head.returncode != 0:
@@ -109,6 +111,8 @@ def git_state(root: Path) -> dict[str, Any]:
             cwd=root,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
         dirty_lines = [ln for ln in status.stdout.splitlines() if ln.strip()]
@@ -220,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         "archive": archive_meta,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return 0
 
 

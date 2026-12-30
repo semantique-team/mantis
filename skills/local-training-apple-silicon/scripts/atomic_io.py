@@ -20,8 +20,27 @@ import json
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
+
+_WIN_REPLACE_RETRIES = 6
+_WIN_REPLACE_BASE_DELAY_S = 0.05
+
+
+def _replace_with_retry(src: Path, dst: Path) -> None:
+    """Replace dst with src, retrying transient Windows sharing-violation errors."""
+    if os.name != "nt":
+        os.replace(str(src), str(dst))
+        return
+    for attempt in range(_WIN_REPLACE_RETRIES):
+        try:
+            os.replace(str(src), str(dst))
+            return
+        except PermissionError:
+            if attempt == _WIN_REPLACE_RETRIES - 1:
+                raise
+            time.sleep(_WIN_REPLACE_BASE_DELAY_S * (2**attempt))
 
 
 def _fsync_dir(directory: Path) -> None:
@@ -48,7 +67,7 @@ def atomic_write_bytes(path: str | Path, data: bytes) -> Path:
             handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(str(tmp_path), str(dest))
+        _replace_with_retry(tmp_path, dest)
         _fsync_dir(dest.parent)
     except BaseException:
         try:
